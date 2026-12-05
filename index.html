@@ -9,20 +9,21 @@
 <body>
 <div class="app-shell">
 <header class="topbar"><div class="brand"><div class="brand-mark">م</div><div><strong>مساعد المهام</strong><span>لوحة التحكم</span></div></div><button class="icon-button" id="refreshBtn" aria-label="تحديث">↻</button></header>
-<main>
+<section class="login-gate" id="loginGate"><h1>دخول لوحة التحكم</h1><p class="muted">هذه اللوحة خاصة. أدخل كلمة المرور للوصول إلى بيانات البوت.</p><form id="loginForm"><label for="dashboardPassword">كلمة المرور</label><input id="dashboardPassword" type="password" autocomplete="current-password" required><button type="submit">دخول</button><p id="loginMessage" role="status"></p></form></section>
+<main id="dashboardMain" hidden>
 <section class="welcome"><div><p class="eyebrow">مركز الإدارة</p><h1>نظرة عامة</h1><p class="muted">متابعة حالة البوت وخدماته من مكان واحد.</p></div><span class="status-chip status-pending"><i></i> الربط غير مفعّل</span></section>
-<section class="notice"><span class="notice-icon">i</span><div><strong>نسخة الواجهة الأولية</strong><p>الأرقام وحالات الخدمات أدناه توضيحية وليست بيانات مباشرة. ستظهر البيانات الحقيقية بعد إعداد الربط الآمن.</p></div></section>
+<section class="notice" id="connectionNotice"><span class="notice-icon">i</span><div><strong>لوحة مراقبة مباشرة</strong><p>البيانات تُقرأ من Worker البوت، ولا تسمح اللوحة بتعديل المهام أو إعدادات البوت.</p></div></section>
 <section class="section-block"><div class="section-heading"><h2>ملخص البوت</h2><span class="subtle">آخر إصدار مقروء من GitHub</span></div><div class="stats-grid">
-<article class="stat-card"><span>إصدار الكود</span><strong>1.0.25</strong><small>GitHub · main</small></article>
+<article class="stat-card"><span>إصدار البوت المنشور</span><strong id="botVersion">—</strong><small id="botBuild">بانتظار الاتصال</small></article>
 <article class="stat-card"><span>الاستضافة</span><strong class="stat-word">Cloudflare</strong><small>Worker</small></article>
-<article class="stat-card"><span>حالة الربط</span><strong class="stat-word pending-text">بانتظار الربط</strong><small>لا يوجد فحص مباشر بعد</small></article>
-<article class="stat-card"><span>آخر تحقق</span><strong class="stat-word">—</strong><small>لم يبدأ الاتصال</small></article>
+<article class="stat-card"><span>طلبات مستلمة</span><strong id="updateCount">—</strong><small>منذ تفعيل سجل اللوحة</small></article>
+<article class="stat-card"><span>أخطاء مسجلة</span><strong id="errorCount">—</strong><small>أخطاء webhook المسجلة</small></article>
 </div></section>
 <section class="section-block"><div class="section-heading"><h2>الخدمات</h2><span class="subtle">حالة الاتصال</span></div><div class="service-list">
-<article class="service-row"><div class="service-icon telegram">➤</div><div class="service-info"><strong>Telegram Bot</strong><span>يحتاج فحص اتصال مباشر</span></div><span class="mini-state">غير مفحوص</span></article>
-<article class="service-row"><div class="service-icon notion">N</div><div class="service-info"><strong>Notion API</strong><span>يحتاج فحص اتصال مباشر</span></div><span class="mini-state">غير مفحوص</span></article>
-<article class="service-row"><div class="service-icon ai">✳</div><div class="service-info"><strong>Groq AI</strong><span>يحتاج فحص اتصال مباشر</span></div><span class="mini-state">غير مفحوص</span></article>
-<article class="service-row"><div class="service-icon cloud">☁</div><div class="service-info"><strong>Cloudflare Worker</strong><span>معلومات النشر غير مربوطة بعد</span></div><span class="mini-state">غير مفحوص</span></article>
+<article class="service-row"><div class="service-icon telegram">➤</div><div class="service-info"><strong>Telegram Bot</strong><span id="serviceTelegramDetail">بانتظار الفحص</span></div><span class="mini-state" id="serviceTelegramState">—</span></article>
+<article class="service-row"><div class="service-icon notion">N</div><div class="service-info"><strong>Notion API</strong><span id="serviceNotionDetail">بانتظار الفحص</span></div><span class="mini-state" id="serviceNotionState">—</span></article>
+<article class="service-row"><div class="service-icon ai">✳</div><div class="service-info"><strong>Groq AI</strong><span id="serviceGroqDetail">بانتظار الفحص</span></div><span class="mini-state" id="serviceGroqState">—</span></article>
+<article class="service-row"><div class="service-icon cloud">☁</div><div class="service-info"><strong>Cloudflare Worker</strong><span id="serviceCloudflareDetail">بانتظار الفحص</span></div><span class="mini-state" id="serviceCloudflareState">—</span></article>
 </div></section>
 <section class="section-block"><div class="section-heading"><h2>أقسام اللوحة</h2></div><div class="nav-grid">
 <button class="nav-card" data-panel="activity"><span>◷</span><strong>سجل العمليات</strong><small>آخر الأحداث والطلبات</small></button>
@@ -30,7 +31,8 @@
 <button class="nav-card" data-panel="releases"><span>⇧</span><strong>الإصدارات</strong><small>تاريخ تحديثات البوت</small></button>
 <button class="nav-card" data-panel="services"><span>⌘</span><strong>تفاصيل الخدمات</strong><small>فحص التكاملات</small></button>
 </div></section>
+<section class="section-block panel-output" id="liveEvents"><div class="section-heading"><h2>آخر العمليات والأخطاء</h2><span class="subtle" id="checkedAt">—</span></div><div id="eventsList" class="events-list"><p class="muted">بانتظار تحميل السجل.</p></div></section>
 <section class="section-block panel-output" id="panelOutput" hidden><div class="section-heading"><h2 id="panelTitle">التفاصيل</h2><button class="text-button" id="closePanel">إغلاق</button></div><p class="muted" id="panelDescription"></p></section>
-</main><footer><span>مساعد المهام</span><span>واجهة أولية · لا تتحكم بالبوت حالياً</span></footer>
+</main><footer><span>مساعد المهام · قراءة فقط</span><button class="text-button" id="logoutBtn">تسجيل الخروج</button></footer>
 </div><script src="./app.js"></script>
 </body></html>
