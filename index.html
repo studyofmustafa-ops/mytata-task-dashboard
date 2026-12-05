@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9"><meta name="description" content="لوحة تحكم مساعد المهام">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+<title>مساعد المهام | لوحة التحكم</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><div class="brand-mark">م</div><div><strong>مساعد المهام</strong><span>لوحة التحكم</span></div></div><button class="icon-button" id="refreshBtn" aria-label="تحديث">↻</button></header>
+<main>
+<section class="welcome"><div><p class="eyebrow">مركز الإدارة</p><h1>نظرة عامة</h1><p class="muted">متابعة حالة البوت وخدماته من مكان واحد.</p></div><span class="status-chip status-pending"><i></i> الربط غير مفعّل</span></section>
+<section class="notice"><span class="notice-icon">i</span><div><strong>نسخة الواجهة الأولية</strong><p>الأرقام وحالات الخدمات أدناه توضيحية وليست بيانات مباشرة. ستظهر البيانات الحقيقية بعد إعداد الربط الآمن.</p></div></section>
+<section class="section-block"><div class="section-heading"><h2>ملخص البوت</h2><span class="subtle">آخر إصدار مقروء من GitHub</span></div><div class="stats-grid">
+<article class="stat-card"><span>إصدار الكود</span><strong>1.0.25</strong><small>GitHub · main</small></article>
+<article class="stat-card"><span>الاستضافة</span><strong class="stat-word">Cloudflare</strong><small>Worker</small></article>
+<article class="stat-card"><span>حالة الربط</span><strong class="stat-word pending-text">بانتظار الربط</strong><small>لا يوجد فحص مباشر بعد</small></article>
+<article class="stat-card"><span>آخر تحقق</span><strong class="stat-word">—</strong><small>لم يبدأ الاتصال</small></article>
+</div></section>
+<section class="section-block"><div class="section-heading"><h2>الخدمات</h2><span class="subtle">حالة الاتصال</span></div><div class="service-list">
+<article class="service-row"><div class="service-icon telegram">➤</div><div class="service-info"><strong>Telegram Bot</strong><span>يحتاج فحص اتصال مباشر</span></div><span class="mini-state">غير مفحوص</span></article>
+<article class="service-row"><div class="service-icon notion">N</div><div class="service-info"><strong>Notion API</strong><span>يحتاج فحص اتصال مباشر</span></div><span class="mini-state">غير مفحوص</span></article>
+<article class="service-row"><div class="service-icon ai">✳</div><div class="service-info"><strong>Groq AI</strong><span>يحتاج فحص اتصال مباشر</span></div><span class="mini-state">غير مفحوص</span></article>
+<article class="service-row"><div class="service-icon cloud">☁</div><div class="service-info"><strong>Cloudflare Worker</strong><span>معلومات النشر غير مربوطة بعد</span></div><span class="mini-state">غير مفحوص</span></article>
+</div></section>
+<section class="section-block"><div class="section-heading"><h2>أقسام اللوحة</h2></div><div class="nav-grid">
+<button class="nav-card" data-panel="activity"><span>◷</span><strong>سجل العمليات</strong><small>آخر الأحداث والطلبات</small></button>
+<button class="nav-card" data-panel="errors"><span>⚠</span><strong>الأخطاء</strong><small>المشاكل وسجلها</small></button>
+<button class="nav-card" data-panel="releases"><span>⇧</span><strong>الإصدارات</strong><small>تاريخ تحديثات البوت</small></button>
+<button class="nav-card" data-panel="services"><span>⌘</span><strong>تفاصيل الخدمات</strong><small>فحص التكاملات</small></button>
+</div></section>
+<section class="section-block panel-output" id="panelOutput" hidden><div class="section-heading"><h2 id="panelTitle">التفاصيل</h2><button class="text-button" id="closePanel">إغلاق</button></div><p class="muted" id="panelDescription"></p></section>
+</main><footer><span>مساعد المهام</span><span>واجهة أولية · لا تتحكم بالبوت حالياً</span></footer>
+</div><script src="./app.js"></script>
+</body></html>
